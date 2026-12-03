@@ -1,79 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 /* ============================================================
-   IAEM Kontakten — Modern Handelsbanken-tema
-   Uppfräschad CSS ovanpå befintlig Tailwind-markup.
+   IAEM Kontakten — Handelsbanken webbtema
+   CSS ovanpå befintlig Tailwind-markup. Mörk marinblå topp +
+   mörkblå menyrad med vita val, varm ljusgrå bakgrund,
+   klarblå rubriker/knappar och rena vita kort.
    ============================================================ */
 
 :root {
-  --hb-blue:        #1565c0;
-  --hb-blue-dark:   #0d52a8;
-  --hb-blue-deep:   #0a3d8f;
-  --hb-link:        #0066b3;
-  --hb-bg:          #eef2f7;
-  --hb-border:      #e3e8ef;
-  --hb-ink:         #1f2a44;
-  --hb-muted:       #5b6b86;
-  --hb-radius:      12px;
-  --hb-shadow:      0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .06);
-  --hb-shadow-hover:0 2px 4px rgba(16, 24, 40, .06), 0 12px 28px rgba(16, 24, 40, .10);
+  --hb-navy:        #00314f;   /* topp-header */
+  --hb-nav:         #00476e;   /* menyrad */
+  --hb-blue:        #0067b3;   /* primär accent */
+  --hb-blue-dark:   #00538f;
+  --hb-link:        #0067b3;
+  --hb-bg:          #f4f3f1;   /* varm ljusgrå */
+  --hb-surface:     #ffffff;
+  --hb-border:      #e4e2dd;   /* varm ram */
+  --hb-ink:         #1d1d1b;
+  --hb-muted:       #6b6b68;
+  --hb-radius:      8px;
+  --hb-shadow:      0 1px 2px rgba(0, 0, 0, .04), 0 2px 8px rgba(0, 0, 0, .05);
+  --hb-shadow-hover:0 2px 4px rgba(0, 0, 0, .06), 0 8px 20px rgba(0, 0, 0, .08);
 }
 
 * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 body {
-  background:
-    radial-gradient(1100px 420px at 100% -10%, rgba(21, 101, 192, .07), transparent 60%),
-    var(--hb-bg);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--hb-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   color: var(--hb-ink);
-  letter-spacing: -0.006em;
 }
 
-::selection { background: rgba(21, 101, 192, .18); }
+::selection { background: rgba(0, 103, 179, .18); }
+
+/* App-ytan (app-shell använder bg-[#eef2f7]) */
+app-shell > div { background: var(--hb-bg) !important; }
 
 h1 {
   color: var(--hb-blue);
   font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: -0.015em;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
   margin-bottom: 1rem;
 }
 
-/* ---------- Header ---------- */
-app-shell header {
-  background: linear-gradient(135deg, #1e6fd0 0%, var(--hb-blue-dark) 55%, var(--hb-blue-deep) 100%) !important;
-  box-shadow: 0 2px 12px rgba(13, 71, 161, .22);
-  position: relative;
-}
-app-shell header::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #ff9800, #ffb74d 50%, transparent);
-  opacity: .9;
-}
-app-shell header button,
-app-shell header .border {
-  backdrop-filter: saturate(1.2);
-  transition: background .15s ease, color .15s ease;
+/* ---------- Byt gammal brand-blå (#1565c0) mot ny (#0067b3) ---------- */
+.bg-\[\#1565c0\]              { background-color: var(--hb-blue) !important; }
+.hover\:bg-\[\#0d52a8\]:hover { background-color: var(--hb-blue-dark) !important; }
+.text-\[\#1565c0\]           { color: var(--hb-blue) !important; }
+.border-\[\#1565c0\]         { border-color: var(--hb-blue) !important; }
+.text-\[\#0066b3\]           { color: var(--hb-link) !important; }
+.hover\:text-\[\#1565c0\]:hover { color: var(--hb-blue) !important; }
+
+/* ---------- Session bar ---------- */
+app-shell > div > div:first-child {
+  background: #ececea !important;
+  color: var(--hb-muted) !important;
+  border-color: var(--hb-border) !important;
 }
 
-/* ---------- Nav ---------- */
+/* ---------- Header (mörk marinblå, solid) ---------- */
+app-shell header {
+  background: var(--hb-navy) !important;
+  box-shadow: none !important;
+  position: relative;
+}
+app-shell header::after { content: none !important; }
+app-shell header button,
+app-shell header .border { transition: background .15s ease, color .15s ease; }
+
+/* ---------- Nav (mörkblå rad med vita val) ---------- */
 app-shell nav {
-  box-shadow: 0 1px 0 rgba(16, 24, 40, .05), 0 6px 18px -14px rgba(16, 24, 40, .25);
+  background: var(--hb-nav) !important;
+  border-bottom: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
 }
-app-shell .nav-btn {
+app-shell nav .nav-btn {
+  color: #ffffff !important;
   font-weight: 600;
-  border-radius: 8px;
-  padding: 6px 14px !important;
-  transition: background .14s ease, color .14s ease;
+  border-radius: 0;
+  padding: 10px 14px !important;
+  transition: background .14s ease;
 }
-app-shell .nav-btn:hover {
-  background: rgba(21, 101, 192, .08);
+app-shell nav .nav-btn:hover { background: rgba(255, 255, 255, .12); }
+app-shell nav .nav-btn.font-semibold {
+  color: #ffffff !important;
+  box-shadow: inset 0 -3px 0 #ffffff;
 }
+app-shell nav .text-gray-300 { color: rgba(255, 255, 255, .25) !important; }
+
+/* Dropdown (vit panel) */
 app-shell .nav-dropdown {
   border: 1px solid var(--hb-border) !important;
   border-radius: 10px !important;
@@ -82,41 +97,27 @@ app-shell .nav-dropdown {
   overflow: hidden;
 }
 app-shell .nav-dropdown a {
-  border-radius: 7px;
+  border-radius: 6px;
   transition: background .12s ease, color .12s ease;
 }
-/* Ikoner i navigeringen */
-.nav-ico {
-  flex-shrink: 0;
-}
-app-shell .nav-dropdown a .nav-ico {
-  color: #8a97ab;
-  transition: color .12s ease;
-}
+.nav-ico { flex-shrink: 0; }
+app-shell .nav-dropdown a .nav-ico { color: #8a97ab; transition: color .12s ease; }
 app-shell .nav-dropdown a:hover .nav-ico,
-app-shell .nav-dropdown a.font-semibold .nav-ico {
-  color: var(--hb-blue);
-}
+app-shell .nav-dropdown a.font-semibold .nav-ico { color: var(--hb-blue); }
 
-/* ---------- Paneler ---------- */
+/* ---------- Paneler / kort ---------- */
 app-shell hb-panel > div,
 app-shell hb-info-panel > div {
+  background: var(--hb-surface) !important;
   border: 1px solid var(--hb-border) !important;
   border-radius: var(--hb-radius) !important;
   box-shadow: var(--hb-shadow) !important;
   transition: box-shadow .2s ease;
 }
-app-shell hb-panel > div:hover {
-  box-shadow: var(--hb-shadow-hover) !important;
-}
-hb-panel h2, hb-info-panel h2 {
-  letter-spacing: -0.01em;
-}
-/* Finare avdelare under panelrubriken */
+app-shell hb-panel > div:hover { box-shadow: var(--hb-shadow-hover) !important; }
+hb-panel h2, hb-info-panel h2 { color: var(--hb-blue); letter-spacing: -0.01em; }
 hb-panel > div > div:first-child > div,
-hb-info-panel > div > div:first-child > div {
-  border-color: var(--hb-border) !important;
-}
+hb-info-panel > div > div:first-child > div { border-color: var(--hb-border) !important; }
 
 /* ---------- Tabeller ---------- */
 .hb-table {
@@ -133,24 +134,22 @@ hb-info-panel > div > div:first-child > div {
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--hb-muted);
-  background: #f7f9fc;
+  background: #faf9f7;
   border-bottom: 1px solid var(--hb-border);
   white-space: nowrap;
 }
-.hb-table thead th:first-child { border-top-left-radius: 9px; }
-.hb-table thead th:last-child  { border-top-right-radius: 9px; }
+.hb-table thead th:first-child { border-top-left-radius: 8px; }
+.hb-table thead th:last-child  { border-top-right-radius: 8px; }
 .hb-table tbody td {
   padding: 11px 14px;
-  color: #37425a;
-  border-bottom: 1px solid #eef1f6;
+  color: #37352f;
+  border-bottom: 1px solid #efedea;
 }
-.hb-table tbody tr {
-  transition: background .12s ease;
-}
-.hb-table tbody tr:nth-child(even) td { background: #fafbfd; }
-.hb-table tbody tr:hover td          { background: #eef5ff; }
+.hb-table tbody tr { transition: background .12s ease; }
+.hb-table tbody tr:nth-child(even) td { background: #faf9f7; }
+.hb-table tbody tr:hover td          { background: #eef4fb; }
 .hb-table tbody tr.selected td {
-  background: #e6f0fe;
+  background: #e3eff9;
   box-shadow: inset 3px 0 0 var(--hb-blue);
 }
 .hb-table tbody tr:last-child td { border-bottom: none; }
@@ -177,11 +176,11 @@ hb-info-panel > div > div:first-child > div {
 }
 .pill-green { color: #15803d; background: #e9f7ef; border-color: #bfe8cf; }
 .pill-amber { color: #b45309; background: #fdf3e5; border-color: #f6ddb0; }
-.pill-blue  { color: #1565c0; background: #e8f1fd; border-color: #c3dcf7; }
-.pill-gray  { color: #5b6b86; background: #eef1f6; border-color: #dde3ec; }
+.pill-blue  { color: #0067b3; background: #e6f1fb; border-color: #c2ddf4; }
+.pill-gray  { color: #6b6b68; background: #efedea; border-color: #ded9d2; }
 .pill-red   { color: #b91c1c; background: #fdeaea; border-color: #f6c9c9; }
 
-/* ---------- Knappar & länkar ---------- */
+/* ---------- Länkar ---------- */
 button.link {
   color: var(--hb-link);
   background: none;
@@ -192,39 +191,37 @@ button.link {
   text-decoration: none;
   transition: color .12s ease;
 }
-button.link:hover {
-  color: var(--hb-blue-deep);
-  text-decoration: underline;
-}
+button.link:hover { color: var(--hb-blue-dark); text-decoration: underline; }
 
 /* ---------- Formulärkontroller ---------- */
 input[type="text"], input[type="search"], input[type="date"],
 input[type="number"], input[type="email"], select, textarea {
-  border-radius: 8px !important;
-  border-color: #d5dbe6 !important;
+  border-radius: 6px !important;
+  border-color: #cfccc6 !important;
   transition: border-color .15s ease, box-shadow .15s ease;
   outline: none;
 }
 input[type="text"]:focus, input[type="search"]:focus, input[type="date"]:focus,
 input[type="number"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
   border-color: var(--hb-blue) !important;
-  box-shadow: 0 0 0 3px rgba(21, 101, 192, .15) !important;
+  box-shadow: 0 0 0 3px rgba(0, 103, 179, .15) !important;
 }
 
 /* ---------- Footer ---------- */
 app-shell footer {
-  background: linear-gradient(90deg, var(--hb-blue-dark), var(--hb-blue-deep)) !important;
+  background: #1c466b !important;
+  color: #c7d6e3 !important;
 }
 
 /* ---------- Scrollbar (WebKit) ---------- */
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-thumb {
-  background: #c3cddc;
+  background: #cdc9c2;
   border-radius: 8px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
-::-webkit-scrollbar-thumb:hover { background: #a9b6c9; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #b7b2a9; background-clip: content-box; }
 
 .hidden {
   display: none !important;
