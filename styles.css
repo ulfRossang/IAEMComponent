@@ -193,6 +193,34 @@ button.link {
 }
 button.link:hover { color: var(--hb-blue-dark); text-decoration: underline; }
 
+/* ---------- Massutskick — mjuka ljusblå knappar (Klarmarkerad-ton) ---------- */
+#btn-ny,
+#btn-spara,
+#btn-ta-bort,
+#btn-ladda-upp-excel,
+#btn-visa-massutskick {
+  background: #e6f1fb !important;
+  color: #0067b3 !important;
+  border: 1px solid #c2ddf4 !important;
+}
+#btn-ny:hover,
+#btn-spara:hover,
+#btn-ta-bort:hover,
+#btn-ladda-upp-excel:hover,
+#btn-visa-massutskick:hover {
+  background: #d6e8f8 !important;
+}
+
+/* Verifiering — samma blå som Klarmarkera */
+#btn-prodtest {
+  background: var(--hb-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--hb-blue) !important;
+}
+#btn-prodtest:hover {
+  background: var(--hb-blue-dark) !important;
+}
+
 /* ---------- Formulärkontroller ---------- */
 input[type="text"], input[type="search"], input[type="date"],
 input[type="number"], input[type="email"], select, textarea {
@@ -209,7 +237,7 @@ input[type="number"]:focus, input[type="email"]:focus, select:focus, textarea:fo
 
 /* ---------- Footer ---------- */
 app-shell footer {
-  background: #1c466b !important;
+  background: var(--hb-nav) !important;
   color: #c7d6e3 !important;
 }
 
